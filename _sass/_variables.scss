@@ -48,6 +48,8 @@ $dark-gray: #333 !default;
 $mid-gray: #777 !default;
 $light-gray: #ccc !default;
 $lighter-gray: #eee !default;
+// Secondary text that still meets WCAG AA (4.5:1) on #eee and the page background.
+$muted-text: #595959 !default;
 $darken-1: rgba(#000,.0625) !default;
 $darken-2: rgba(#000,.125) !default;
 $darken-3: rgba(#000,.25) !default;

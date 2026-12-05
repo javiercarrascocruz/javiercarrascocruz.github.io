@@ -46,7 +46,7 @@ $sidebar-breakpoint: 80em; // 1280px
   margin: 0 0 .6rem;
   padding-bottom: .35rem;
   border-bottom: thin solid $light-gray;
-  color: $mid-gray;
+  color: $muted-text;
   font-size: .7rem;
   font-weight: 900;
   letter-spacing: .08em;
@@ -103,7 +103,7 @@ $sidebar-breakpoint: 80em; // 1280px
 }
 
 .highlight-meta {
-  color: $mid-gray;
+  color: $muted-text;
   font-size: .65rem;
   font-style: italic;
 }
