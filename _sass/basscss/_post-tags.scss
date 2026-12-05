@@ -1,9 +1,17 @@
 .post-tags {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .5rem;
+  row-gap: .25rem;
 }
 
+// At least 24px tall so the links are comfortable touch targets
 .tag-link {
-  margin-right: 8px;
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  line-height: 24px;
+  text-align: center;
 }
 
 .tag-separator {
