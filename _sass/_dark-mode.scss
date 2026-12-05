@@ -1,0 +1,297 @@
+// ─── Dark mode ────────────────────────────────────────────────────────────────
+// Follows the operating system / browser preference (prefers-color-scheme).
+// Only overrides colours; layout is untouched. Keep this file imported last.
+
+$dm-bg:          #1b1d1a;
+$dm-surface:     #252825;
+$dm-surface-2:   #2e322e;
+$dm-border:      #3d423d;
+$dm-text:        #d9dad4;
+$dm-text-strong: #f0f0ea;
+$dm-muted:       #a3a69e;
+$dm-link:        #6cb2ff;
+$dm-link-hover:  #a8d1ff;
+$dm-green:       #7fd48f;
+$dm-green-hover: #a6e6b1;
+
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-separator: #{$dm-border};
+  }
+
+  body {
+    color: $dm-text;
+    background-color: $dm-bg;
+  }
+
+  p,
+  .post-link .post-title,
+  .pagination-item {
+    color: $dm-text;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: $dm-text-strong;
+  }
+
+  .meta,
+  .post-meta {
+    color: $dm-muted;
+  }
+
+  hr,
+  .section-description,
+  .posts .post,
+  .related-post-title {
+    border-color: $dm-border;
+  }
+
+  // Links: the light theme draws a white halo to cut the underline; use the
+  // page background instead.
+  a,
+  a:hover,
+  a:focus,
+  a:active {
+    text-shadow: $dm-bg 1px 0px 0px, $dm-bg -1px 0px 0px;
+  }
+
+  a {
+    color: $dm-link;
+  }
+
+  a:hover,
+  a:focus,
+  a:active {
+    color: $dm-link-hover;
+    background-image: linear-gradient(to top,
+      rgba(0,0,0,0) 13%,
+      rgba($dm-link-hover,.8) 13%,
+      rgba($dm-link-hover,.8) 17%,
+      rgba(0,0,0,0) 17%
+    );
+  }
+
+  .button,
+  button,
+  .anchorjs-link {
+    text-shadow: none;
+  }
+
+  .posts .post a:hover .post-title {
+    color: $dm-green;
+  }
+
+  // Inline code (code blocks already use a dark theme).
+  code {
+    background-color: $dm-surface-2;
+    color: $dm-text;
+  }
+
+  pre code {
+    background-color: #282c34;
+    color: #f8f8f8;
+  }
+
+  blockquote {
+    border-left-color: $dm-muted;
+  }
+
+  blockquote footer {
+    background-color: transparent;
+    color: $dm-muted;
+  }
+
+  table > thead > tr > th,
+  table > thead > tr > td,
+  table > tbody > tr > th,
+  table > tbody > tr > td,
+  table > tfoot > tr > th,
+  table > tfoot > tr > td {
+    border-color: $dm-border;
+  }
+
+  // Header
+  .site-header {
+    background-color: rgba($dm-bg, .75);
+  }
+
+  .site-header .avatar-container {
+    background-color: transparent;
+  }
+
+  .site-header .site-title {
+    color: $dm-text-strong;
+  }
+
+  .site-header a,
+  .site-header nav a,
+  .site-header nav a:hover,
+  .site-header nav a:focus,
+  .site-header nav a:active {
+    color: $dm-green;
+    text-shadow: none;
+  }
+
+  .site-header nav a:hover,
+  .site-header nav a:focus,
+  .site-header nav a:active {
+    border-bottom-color: $dm-green;
+  }
+
+  .site-header nav a.nav-active {
+    border-color: $dm-border;
+  }
+
+  .social-icons a.fab.fa-github,
+  .social-icons a.fas.fa-envelope {
+    color: $dm-text;
+  }
+
+  // Footer
+  footer {
+    background-color: #2a2a1e;
+    border-top-color: $dm-border;
+    color: $dm-muted;
+  }
+
+  .linkedin-link {
+    color: $dm-link;
+  }
+
+  // Boxes and cards
+  .featured-box,
+  .disclaimer-box,
+  .jekyll-linkpreview-wrapper-inner,
+  .youtube-link-wrapper-inner {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+  }
+
+  .jekyll-linkpreview-title,
+  .youtube-link-title {
+    color: $dm-link;
+  }
+
+  .sponsor-suggestion-box {
+    background-color: #1f3d25;
+    border-color: $dm-border;
+  }
+
+  // Search
+  .search-highlight {
+    background: $dm-surface-2;
+  }
+
+  .search-result,
+  .search-result:hover {
+    background-color: $dm-surface !important;
+    border-color: #2f8f3f;
+  }
+
+  .search-result .post-meta {
+    color: $dm-muted;
+  }
+
+  .search-result .post-title {
+    color: $dm-green;
+  }
+
+  .search-result .post-summary {
+    color: $dm-text;
+  }
+
+  // Forms
+  .field-light,
+  input,
+  textarea,
+  select {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+    color: $dm-text;
+  }
+
+  // Sort toggle
+  .sort-toggle-label {
+    color: $dm-muted;
+  }
+
+  .sort-toggle-track {
+    background: $dm-surface;
+    box-shadow: inset 0 0 0 1px $dm-border;
+  }
+
+  .sort-toggle-indicator {
+    background: $dm-surface-2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+
+  .sort-toggle .sort-toggle-option {
+    color: $dm-muted;
+
+    &:hover,
+    &[aria-checked="true"] {
+      color: $dm-text-strong;
+    }
+  }
+
+  // Tag filter
+  .tag-filter .tag-chip {
+    border-color: $dm-border !important;
+    color: $dm-text;
+
+    &:hover {
+      border-color: $dm-muted !important;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: #2f7d3d !important;
+      background: #2f7d3d;
+      color: #fff;
+    }
+  }
+
+  // Sidebar
+  .sidebar-heading {
+    color: $dm-muted;
+    border-bottom-color: $dm-border;
+  }
+
+  .highlight-list .highlight-link,
+  .highlight-list .highlight-link:hover,
+  .highlight-list .highlight-link:focus {
+    color: $dm-text;
+  }
+
+  .highlight-link:hover .highlight-title {
+    color: $dm-green;
+  }
+
+  .highlight-meta {
+    color: $dm-muted;
+  }
+
+  .tag-filter a.tag-chip:hover {
+    border-color: $dm-green !important;
+    color: $dm-green;
+  }
+
+  // Back to top
+  .back-to-top {
+    background: rgba($dm-surface, .85);
+    border-color: $dm-border !important;
+    color: $dm-green;
+
+    &:hover {
+      color: $dm-green-hover;
+    }
+  }
+
+  .reading-progress {
+    background: $dm-green;
+  }
+}
