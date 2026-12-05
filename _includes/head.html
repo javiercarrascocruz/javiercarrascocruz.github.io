@@ -14,7 +14,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" as="image" href="{{ "/images/logos/hacker-bikepacker-simple-124x124.webp" | relative_url }}" type="image/webp" fetchpriority="high">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
-<link rel="dns-prefetch" href="//maxcdn.bootstrapcdn.com">
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,18 +39,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- Fonts -->
 {% if site.extended_fonts %}
-<link rel="preload" href="//fonts.googleapis.com/css?family=Merriweather:900,900italic,300,300italic&amp;subset=latin-ext,latin" as="font" type="font/woff2" crossorigin>
-<noscript><link href="//fonts.googleapis.com/css?family=Merriweather:900,900italic,300,300italic&amp;subset=latin-ext,latin" rel="stylesheet" type="text/css"></noscript>
-
 <link rel="preload" href="//fonts.googleapis.com/css?family=Lato:900,300&amp;subset=latin-ext,latin" as="font" type="font/woff2" crossorigin>
 <noscript><link href="//fonts.googleapis.com/css?family=Lato:900,300&amp;subset=latin-ext,latin" rel="stylesheet" type="text/css"></noscript>
 {% else %}
-<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Merriweather:900,900italic,300,300italic&amp;subset=latin-ext,latin">
 <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:900,300&amp;subset=latin-ext,latin">
-{% endif %}
-
-{% if site.show_social_icons or site.show_sharing_icons %}
-<link href="//maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
 {% endif %}
 
 <!-- MathJax -->
