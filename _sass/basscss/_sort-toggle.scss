@@ -1,0 +1,90 @@
+.sort-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin: 0 auto 1rem;
+  font-family: $heading-font-family;
+  font-size: .85rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.sort-toggle-label {
+  color: mix(#000, $mid-gray, 80%);
+  font-weight: 300;
+}
+
+.sort-toggle-track {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: $lighter-gray;
+  box-shadow: inset 0 0 0 1px $darken-1;
+}
+
+.sort-toggle-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px $darken-2;
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+}
+
+.sort-toggle[data-active="updated"] .sort-toggle-indicator {
+  transform: translateX(100%);
+}
+
+.sort-toggle .sort-toggle-option {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  margin: 0;
+  padding: .35rem 1rem;
+  // Override the global button border (declared !important in _base-buttons).
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  color: $mid-gray;
+  font: inherit;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .2s ease;
+
+  &:hover {
+    color: $dark-gray;
+  }
+
+  &[aria-checked="true"] {
+    color: $dark-gray;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 1px;
+  }
+}
+
+// View transition used when the list is re-sorted.
+::view-transition-group(*) {
+  animation-duration: .35s;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sort-toggle-indicator,
+  .sort-toggle-option {
+    transition: none;
+  }
+}

@@ -123,11 +123,9 @@ markdown:     kramdown
 permalink:    pretty
 redcarpet:
   extensions: ['smart', 'tables', 'with_toc_data']
-paginate: 25
 sass:
   style: compressed
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
   - jemoji
   - jekyll-target-blank

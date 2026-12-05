@@ -1,0 +1,27 @@
+{% assign date_fmt = site.date_format | default: "%b %-d, %Y" %}
+{% assign updated_date = post.updated | default: post.date %}
+<div class="post py3" data-published="{{ post.date | date: '%s' }}" data-updated="{{ updated_date | date: '%s' }}">
+  {% if post.image %}
+  {% assign image_name = post.image | split: '/' | last | remove: '.webp' %}
+  <a href="{{ post.url | relative_url }}" class="post-title-image-link">
+    <img src="{{ post.image }}" class="post-title-image" alt="{{ image_name }}"{% unless forloop.index <= 2 %} loading="lazy" decoding="async"{% endunless %}>
+  </a>
+  {% endif %}
+  <p class="post-meta">
+    {{ post.date | date: date_fmt }}
+    {% if post.updated %}
+    - updated: {{ post.updated | date: date_fmt }}
+    {% endif %}
+  </p>
+  <a href="{{ post.url | relative_url }}" class="post-link">
+    <h3 class="h2 post-title">{{ post.title }}</h3>
+  </a>
+  <span class="post-summary">
+    {% if post.summary %}
+    {{ post.summary }}
+    {% else %}
+    {{ post.excerpt }}
+    {% endif %}
+  </span>
+  {% include tags.html %}
+</div>
