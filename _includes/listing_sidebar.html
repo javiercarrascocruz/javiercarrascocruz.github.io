@@ -2,6 +2,49 @@
   Right-hand sidebar for the article lists (wide screens only).
   Expects `listed_posts`.
 {%- endcomment -%}
-<aside class="listing-sidebar" aria-label="Tag filter">
+<aside class="listing-sidebar" aria-label="Highlighted articles and tag filter">
+  {%- comment -%}
+    Highlighted posts: front matter `highlight: N` (1 = top, 10 = lowest).
+    Same priority: most recently updated first (publish date if never updated).
+    Sort key: priority | inverted timestamp | url, so a plain string sort works.
+  {%- endcomment -%}
+  {%- capture hl_keys -%}
+  {%- for p in listed_posts -%}
+    {%- assign hl_prio = p.highlight | plus: 0 -%}
+    {%- if hl_prio >= 1 and hl_prio <= 10 -%}
+      {%- assign hl_ts = p.updated | default: p.date | date: "%s" | plus: 0 -%}
+      {{ hl_prio | plus: 100 }}|{{ 20000000000 | minus: hl_ts }}|{{ p.url }};
+    {%- endif -%}
+  {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign hl_sorted = hl_keys | strip | split: ";" | sort -%}
+  {%- assign hl_count = 0 -%}
+  {%- capture hl_items -%}
+  {%- for hl_key in hl_sorted -%}
+    {%- assign hl_url = hl_key | strip | split: "|" | last -%}
+    {%- assign hl_post = listed_posts | where: "url", hl_url | first -%}
+    {%- if hl_post -%}
+    {%- assign hl_count = hl_count | plus: 1 %}
+    <li>
+      <a class="highlight-link" href="{{ hl_post.url | relative_url }}">
+        {%- if hl_post.image %}
+<img src="{{ hl_post.image }}" alt="" loading="lazy" decoding="async" width="56" height="56">
+        {%- endif %}
+        <span class="highlight-text">
+          <span class="highlight-title">{{ hl_post.title }}</span>
+          <span class="highlight-meta">{{ hl_post.date | date: site.date_format | default: "%b %-d, %Y" }}</span>
+        </span>
+      </a>
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- endcapture -%}
+  {%- if hl_count > 0 %}
+  <section class="sidebar-section">
+    <h3 class="sidebar-heading">Highlighted</h3>
+    <ul class="highlight-list">{{ hl_items }}
+    </ul>
+  </section>
+  {%- endif %}
   {% include tag_filter.html %}
 </aside>

@@ -1,1 +1,109 @@
 // ─── Article list sidebar ─────────────────────────────────────────────────────
+// Highlighted articles and tag filter, shown to the right of the article list
+// on wide screens only. Phones and tablets just get the list.
+
+$sidebar-width: 14rem;
+$sidebar-gap: 2.5rem;
+$sidebar-breakpoint: 80em; // 1280px
+
+.listing-sidebar {
+  display: none;
+}
+
+@media screen and (min-width: $sidebar-breakpoint) {
+  .listing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, $measure-width) $sidebar-width;
+    gap: $sidebar-gap;
+    align-items: start;
+    // Wider than .measure: grow equally on both sides so list + sidebar
+    // stay centred on the page.
+    width: $measure-width + $sidebar-gap + $sidebar-width;
+    margin-left: -($sidebar-gap + $sidebar-width) / 2;
+  }
+
+  .listing-sidebar {
+    display: block;
+    position: sticky;
+    top: 7rem; // below the shrunk header
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    padding-top: 1.5rem;
+    text-align: left;
+    scrollbar-width: thin;
+  }
+}
+
+.sidebar-section {
+  margin-bottom: 1.75rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.sidebar-heading {
+  margin: 0 0 .6rem;
+  padding-bottom: .35rem;
+  border-bottom: thin solid $light-gray;
+  color: $mid-gray;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+// Highlighted articles
+.highlight-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: .7rem;
+  }
+}
+
+.highlight-list .highlight-link,
+.highlight-list .highlight-link:hover,
+.highlight-list .highlight-link:focus {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  color: $dark-gray;
+  text-decoration: none;
+  text-shadow: none;
+  background-image: none;
+}
+
+.highlight-link img {
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.highlight-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.highlight-title {
+  font-family: $heading-font-family;
+  font-size: .75rem;
+  font-weight: 900;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+
+.highlight-link:hover .highlight-title {
+  color: $green;
+}
+
+.highlight-meta {
+  color: $mid-gray;
+  font-size: .65rem;
+  font-style: italic;
+}
