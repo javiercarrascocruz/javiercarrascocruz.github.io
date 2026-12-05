@@ -7,19 +7,25 @@ emoji: "🐧"
 <h2>
 	<center>🛠️ For Techies 💻</center>
 </h2>
+{% assign listed_posts = site.posts | where: "categories", "tech" %}
 <div class="section-description">
 	<p>All around Open Source, especially (but not only!) focused on Linux and embedded systems</p>
 	{% include sort_toggle.html %}
 </div>
 
+<div class="listing-layout">
+<div class="listing-main">
 <center>
 	<div class="home">
 		<div class="posts">
-			{% assign listed_posts = site.posts | where: "categories", "tech" %}
 			{% for post in listed_posts %}
 			{% include post_card.html %}
 			{% endfor %}
 		</div>
 	</div>
 </center>
+</div>
+{% include listing_sidebar.html %}
+</div>
 <script defer src="/js/sort-posts.js"></script>
+<script defer src="/js/filter-posts.js"></script>

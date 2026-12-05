@@ -1,6 +1,7 @@
 {% assign date_fmt = site.date_format | default: "%b %-d, %Y" %}
 {% assign updated_date = post.updated | default: post.date %}
-<div class="post py3" data-published="{{ post.date | date: '%s' }}" data-updated="{{ updated_date | date: '%s' }}">
+{% capture card_tags %}{% for t in post.tags %}{{ t | slugify: "raw" }} {% endfor %}{% endcapture %}
+<div class="post py3" data-tags="{{ card_tags | strip }}" data-published="{{ post.date | date: '%s' }}" data-updated="{{ updated_date | date: '%s' }}">
   {% if post.image %}
   {% assign image_name = post.image | split: '/' | last | remove: '.webp' %}
   <a href="{{ post.url | relative_url }}" class="post-title-image-link">

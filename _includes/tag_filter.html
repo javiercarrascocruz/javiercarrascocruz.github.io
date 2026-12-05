@@ -1,0 +1,31 @@
+{%- comment -%}
+  Tag filter chips for a listing page. Expects `listed_posts`.
+  Only tags used by at least two of the listed posts get a chip.
+{%- endcomment -%}
+{%- assign tf_all = "" -%}
+{%- for p in listed_posts -%}
+  {%- for t in p.tags -%}
+    {%- assign tf_all = tf_all | append: t | append: " " -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign tf_unique = tf_all | split: " " | uniq -%}
+{%- capture tf_counted -%}
+  {%- for t in tf_unique -%}
+    {%- assign tf_n = listed_posts | where_exp: "p", "p.tags contains t" | size -%}
+    {%- if tf_n >= 2 -%}{{ tf_n | plus: 1000 }}#{{ t }}#{{ tf_n }} {% endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign tf_sorted = tf_counted | strip | split: " " | sort | reverse -%}
+{%- if tf_sorted.size >= 2 -%}
+<section class="sidebar-section" data-tag-filter hidden>
+  <h3 class="sidebar-heading" id="tag-filter-heading">Filter by tag</h3>
+  <div class="tag-filter" role="group" aria-labelledby="tag-filter-heading">
+  <button type="button" class="tag-chip" data-tag="" aria-pressed="true">All</button>
+  {%- for item in tf_sorted -%}
+  {%- assign tf_parts = item | split: "#" -%}
+  {%- assign tf_slug = tf_parts[1] | slugify: "raw" %}
+  <button type="button" class="tag-chip" data-tag="{{ tf_slug }}" aria-pressed="false">#{{ tf_parts[1] }} <span class="tag-chip-count">{{ tf_parts[2] }}</span></button>
+  {%- endfor %}
+  </div>
+</section>
+{%- endif -%}
