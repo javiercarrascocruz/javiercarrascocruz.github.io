@@ -17,6 +17,21 @@
   }
 }
 
+// ─── Reading progress bar (posts) ─────────────────────────────────────────────
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001; // above the sticky header
+  height: 3px;
+  background: $green;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 // ─── Back to top button ───────────────────────────────────────────────────────
 
 .back-to-top {
