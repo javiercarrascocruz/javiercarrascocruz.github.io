@@ -16,3 +16,64 @@
     navigation: none;
   }
 }
+
+// ─── Back to top button ───────────────────────────────────────────────────────
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  // Override the global button border (declared !important in _base-buttons).
+  border: 1px solid $darken-1 !important;
+  border-radius: 50%;
+  background: rgba(240, 248, 245, .85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px $darken-2;
+  color: $darker-green;
+  cursor: pointer;
+  appearance: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(.5rem);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s;
+  }
+
+  &:hover {
+    color: $green;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top.is-visible {
+    transition: none;
+  }
+}
