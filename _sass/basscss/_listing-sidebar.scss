@@ -82,6 +82,11 @@ $sidebar-breakpoint: 80em; // 1280px
   height: 2.8rem;
   object-fit: cover;
   border-radius: 6px;
+  // Rasterise the thumbnail once on its own layer. Otherwise Chrome redraws
+  // it at lower quality while the page scrolls and swaps back when it stops,
+  // which makes downscaled, detailed images (like the book cover) visibly
+  // flicker. A small "<name>-thumb.webp" next to the image helps too.
+  will-change: transform;
 }
 
 .highlight-text {

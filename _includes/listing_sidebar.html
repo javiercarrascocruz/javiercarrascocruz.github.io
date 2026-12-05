@@ -28,7 +28,13 @@
     <li>
       <a class="highlight-link" href="{{ hl_post.url | relative_url }}">
         {%- if hl_post.image %}
-<img src="{{ hl_post.image }}" alt="" loading="lazy" decoding="async" width="56" height="56">
+        {%- comment -%} Use a small "<name>-thumb.<ext>" next to the image if it exists. {%- endcomment -%}
+        {%- assign hl_ext = hl_post.image | split: "." | last -%}
+        {%- assign hl_base_len = hl_post.image.size | minus: hl_ext.size | minus: 1 -%}
+        {%- assign hl_thumb = hl_post.image | slice: 0, hl_base_len | append: "-thumb." | append: hl_ext -%}
+        {%- assign hl_thumb_file = site.static_files | where: "path", hl_thumb | first -%}
+        {%- if hl_thumb_file -%}{%- assign hl_src = hl_thumb -%}{%- else -%}{%- assign hl_src = hl_post.image -%}{%- endif %}
+        <img src="{{ hl_src }}" alt="" loading="lazy" decoding="async" width="56" height="56">
         {%- endif %}
         <span class="highlight-text">
           <span class="highlight-title">{{ hl_post.title }}</span>
