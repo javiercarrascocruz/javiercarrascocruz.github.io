@@ -5,6 +5,7 @@ title:      Cycling in Tajikistan - Bartang Valley
 date:       2026-08-04 10:00:00 +0200
 summary:    And a few more tips around it
 permalink:  /:title
+highlight:  2
 image:      /images/posts/2026-08-04-tajikistan-bartang/tajikistan-bartang.webp
 tags:       adventure bikepacking tajikistan travelling
 ---

@@ -5,6 +5,7 @@ title:      Cycling in Mongolia - from Bulgan to Ölgii
 date:       2026-08-09 08:00:00 +0200
 summary:    Off the beaten path through the Altai Mountains
 permalink:  /:title
+highlight:  4
 image:      /images/posts/2026-08-09-mongolia-bulgan-olgii/mongolia-bulgan-olgii.webp
 tags:       adventure bikepacking mongolia travelling
 ---

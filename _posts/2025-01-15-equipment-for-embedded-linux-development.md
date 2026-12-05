@@ -5,6 +5,7 @@ title:      Equipment for Embedded Linux Development
 date:       2025-01-15 18:00:00 +0200
 summary:    Cost-effective, profitable... and fun!
 permalink:  /:title
+highlight:  5
 image:      /images/posts/2025-01-15-hw-emb-dev/hw-emb-dev.webp
 tags:       hardware linux soc tech-equipment
 ---
