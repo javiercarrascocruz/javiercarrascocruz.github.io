@@ -1,0 +1,18 @@
+// ─── Page transitions ─────────────────────────────────────────────────────────
+// Cross-document view transitions: navigating between pages cross-fades
+// instead of flashing. Browsers without support just load the page normally.
+
+@view-transition {
+  navigation: auto;
+}
+
+// Keep the header in place while the rest of the page fades.
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
