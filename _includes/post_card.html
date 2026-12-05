@@ -12,6 +12,7 @@
     {% if post.updated %}
     - updated: {{ post.updated | date: date_fmt }}
     {% endif %}
+    · {% include reading_time.html item=post %}
   </p>
   <a href="{{ post.url | relative_url }}" class="post-link">
     <h3 class="h2 post-title">{{ post.title }}</h3>

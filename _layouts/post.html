@@ -2,11 +2,6 @@
 layout: default
 ---
 
-{% assign minutes = content | strip_html | number_of_words | divided_by: 180 %}
-{% if minutes == 0 %}
-{% assign minutes = 1 %}
-{% endif %}
-
 <div class="post-header mb2">
   {% if page.image %}
     {% assign image_name = page.image | split: '/' | last | remove: '.webp' %}
@@ -19,11 +14,7 @@ layout: default
   {% endif %}
   {% include tags.html %}
   <span class="post-meta small">
-  {% if page.minutes %}
-    {{ page.minutes }} {{ site.text.post.minute_read | default: "minute read" }}
-  {% else %}
-    {{ minutes }} {{ site.text.post.minute_read | default: "minute read" }}
-  {% endif %}
+    {% include reading_time.html item=page content=content %}
   </span>
 </div>
 

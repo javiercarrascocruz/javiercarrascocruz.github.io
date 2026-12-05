@@ -1,0 +1,7 @@
+{%- if include.item.minutes -%}
+{%- assign rt_minutes = include.item.minutes -%}
+{%- else -%}
+{%- assign rt_minutes = include.content | default: include.item.content | strip_html | number_of_words | divided_by: 180 -%}
+{%- if rt_minutes == 0 -%}{%- assign rt_minutes = 1 -%}{%- endif -%}
+{%- endif -%}
+{{ rt_minutes }} {{ site.text.post.minute_read | default: "minute read" }}
