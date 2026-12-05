@@ -1,6 +1,6 @@
 {%- comment -%}
-  Right-hand sidebar for the article lists (wide screens only).
-  Expects `listed_posts`.
+  Right-hand sidebar for the article lists and article pages (wide screens
+  only). Expects `listed_posts`. Pass links=true on article pages.
 {%- endcomment -%}
 <aside class="listing-sidebar" aria-label="Highlighted articles and tag filter">
   {%- comment -%}
@@ -23,7 +23,7 @@
   {%- for hl_key in hl_sorted -%}
     {%- assign hl_url = hl_key | strip | split: "|" | last -%}
     {%- assign hl_post = listed_posts | where: "url", hl_url | first -%}
-    {%- if hl_post -%}
+    {%- if hl_post and hl_post.url != page.url -%}
     {%- assign hl_count = hl_count | plus: 1 %}
     <li>
       <a class="highlight-link" href="{{ hl_post.url | relative_url }}">
@@ -46,5 +46,5 @@
     </ul>
   </section>
   {%- endif %}
-  {% include tag_filter.html %}
+  {% include tag_filter.html links=include.links %}
 </aside>

@@ -4,6 +4,9 @@ layout: default
 
 <div class="reading-progress" aria-hidden="true"></div>
 
+<div class="listing-layout">
+<div class="listing-main">
+
 <div class="post-header mb2">
   {% if page.image %}
     {% assign image_name = page.image | split: '/' | last | remove: '.webp' %}
@@ -117,3 +120,8 @@ comments powered by Disqus.
 {% if site.facebook_comments %}
   <div class="fb-comments" data-href="{{ site.url }}{{ page.url }}" data-width="100%" data-numposts="{{ site.facebook_comments_number }}"></div>
 {% endif %}
+
+</div>
+{% assign listed_posts = site.posts %}
+{% include listing_sidebar.html links=true %}
+</div>

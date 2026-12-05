@@ -37,6 +37,22 @@
   }
 }
 
+// Article pages: chips are links to the filtered main page.
+.tag-filter a.tag-chip,
+.tag-filter a.tag-chip:hover,
+.tag-filter a.tag-chip:focus,
+.tag-filter a.tag-chip:active {
+  display: inline-block;
+  text-decoration: none;
+  text-shadow: none;
+  background-image: none;
+}
+
+.tag-filter a.tag-chip:hover {
+  border-color: $darker-green !important;
+  color: $darker-green;
+}
+
 .tag-chip-count {
   opacity: .6;
   font-size: .9em;

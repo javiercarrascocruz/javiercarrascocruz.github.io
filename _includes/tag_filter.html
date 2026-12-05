@@ -1,6 +1,8 @@
 {%- comment -%}
   Tag filter chips for a listing page. Expects `listed_posts`.
   Only tags used by at least two of the listed posts get a chip.
+  With include.links=true (article pages) the chips are links to the main
+  page filtered by that tag, instead of in-page filter buttons.
 {%- endcomment -%}
 {%- assign tf_all = "" -%}
 {%- for p in listed_posts -%}
@@ -17,6 +19,18 @@
 {%- endcapture -%}
 {%- assign tf_sorted = tf_counted | strip | split: " " | sort | reverse -%}
 {%- if tf_sorted.size >= 2 -%}
+{%- if include.links -%}
+<section class="sidebar-section">
+  <h3 class="sidebar-heading">Browse by tag</h3>
+  <nav class="tag-filter" aria-label="Browse articles by tag">
+  {%- for item in tf_sorted -%}
+  {%- assign tf_parts = item | split: "#" -%}
+  {%- assign tf_slug = tf_parts[1] | slugify: "raw" %}
+  <a class="tag-chip" href="{{ '/' | relative_url }}?tag={{ tf_slug }}">#{{ tf_parts[1] }} <span class="tag-chip-count">{{ tf_parts[2] }}</span></a>
+  {%- endfor %}
+  </nav>
+</section>
+{%- else -%}
 <section class="sidebar-section" data-tag-filter hidden>
   <h3 class="sidebar-heading" id="tag-filter-heading">Filter by tag</h3>
   <div class="tag-filter" role="group" aria-labelledby="tag-filter-heading">
@@ -28,4 +42,5 @@
   {%- endfor %}
   </div>
 </section>
+{%- endif -%}
 {%- endif -%}
