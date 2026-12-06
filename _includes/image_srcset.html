@@ -1,0 +1,10 @@
+{%- comment -%}
+  Outputs a srcset attribute for include.src if a "<name>-1x.<ext>" exists
+  next to it: a smaller copy (1.5x the 300px max display height) for 1x
+  screens, the original for high-DPI screens.
+{%- endcomment -%}
+{%- assign is_ext = include.src | split: "." | last -%}
+{%- assign is_base_len = include.src.size | minus: is_ext.size | minus: 1 -%}
+{%- assign is_small = include.src | slice: 0, is_base_len | append: "-1x." | append: is_ext -%}
+{%- assign is_small_file = site.static_files | where: "path", is_small | first -%}
+{%- if is_small_file %} srcset="{{ is_small }} 1x, {{ include.src }} 2x"{% endif -%}

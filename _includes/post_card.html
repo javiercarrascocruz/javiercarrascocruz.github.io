@@ -5,7 +5,7 @@
   {% if post.image %}
   {% assign image_name = post.image | split: '/' | last | remove: '.webp' %}
   <a href="{{ post.url | relative_url }}" class="post-title-image-link">
-    <img src="{{ post.image }}" class="post-title-image" alt="{{ image_name }}"{% unless forloop.index <= 2 %} loading="lazy" decoding="async"{% endunless %}>
+    <img src="{{ post.image }}"{% include image_srcset.html src=post.image %} class="post-title-image" alt="{{ image_name }}"{% unless forloop.index <= 2 %} loading="lazy" decoding="async"{% endunless %}>
   </a>
   {% endif %}
   <p class="post-meta">
