@@ -1,22 +1,22 @@
 <div class="social-icons">
   <div class="social-icons-right">
     {% if site.facebook_username %}
-    <a class="fab fa-facebook" href="https://www.facebook.com/{{ site.facebook_username }}" aria-label="Facebook de {{ site.facebook_username }}"></a>
+    <a class="fab fa-facebook" href="https://www.facebook.com/{{ site.facebook_username }}" aria-label="Facebook de {{ site.facebook_username }}">{% include icon.html name="facebook" %}</a>
     {% endif %}
     {% if site.youtube_url %}
-      <a class="fab fa-youtube" href="{{ site.youtube_url }}" aria-label="{{ site.youtube_username }} YouTube channel"></a>
+      <a class="fab fa-youtube" href="{{ site.youtube_url }}" aria-label="{{ site.youtube_username }} YouTube channel">{% include icon.html name="youtube" %}</a>
     {% endif %}
     {% if site.instagram_url %}
-      <a class="fab fa-instagram" href="{{ site.instagram_url }}" aria-label="Follow me on Instagram"></a>
+      <a class="fab fa-instagram" href="{{ site.instagram_url }}" aria-label="Follow me on Instagram">{% include icon.html name="instagram" %}</a>
     {% endif %}
     {% if site.linkedin_username %}
-    <a class="fab fa-linkedin" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn de {{ site.linkedin_username }}"></a>
+    <a class="fab fa-linkedin" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn de {{ site.linkedin_username }}">{% include icon.html name="linkedin" %}</a>
     {% endif %}
     {% if site.strava_username %}
-    <a class="fab fa-strava" href="https://www.strava.com/athletes/{{ site.strava_username }}" aria-label="Strava de {{ site.strava_username }}"></a>
+    <a class="fab fa-strava" href="https://www.strava.com/athletes/{{ site.strava_username }}" aria-label="Strava de {{ site.strava_username }}">{% include icon.html name="strava" %}</a>
     {% endif %}
     {% if site.github_username %}
-      <a class="fab fa-github" href="https://github.com/{{ site.github_username }}" aria-label="GitHub de {{ site.github_username }}"></a>
+      <a class="fab fa-github" href="https://github.com/{{ site.github_username }}" aria-label="GitHub de {{ site.github_username }}">{% include icon.html name="github" %}</a>
     {% endif %}
     {% if site.reddit_username %}
     <a class="fab fa-reddit" href="https://reddit.com/user/{{ site.reddit_username }}"></a>

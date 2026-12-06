@@ -8,9 +8,9 @@
      Javier Carrasco Cruz, 2023-26
    </p>
    <div class="social-icons">
-     <a class="fas fa-rss" href="{{ "/feed.xml" | relative_url }}" aria-label="RSS"></a>
+     <a class="fas fa-rss" href="{{ "/feed.xml" | relative_url }}" aria-label="RSS">{% include icon.html name="rss" %}</a>
      {% if site.email %}
-       <a class="fas fa-envelope" href="mailto:{{ site.email }}" aria-label="Email me"></a>
+       <a class="fas fa-envelope" href="mailto:{{ site.email }}" aria-label="Email me">{% include icon.html name="envelope" %}</a>
      {% endif %}
    </div>
     <p>

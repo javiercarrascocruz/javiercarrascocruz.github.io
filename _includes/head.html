@@ -12,16 +12,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>{% if page.title %}{{ page.title | strip_html }} &#8211; {% endif %}{{ site.title | strip_html }}</title>
 <link rel="preload" as="image" href="{{ "/images/logos/hacker-bikepacker-simple-124x124.webp" | relative_url }}" type="image/webp" fetchpriority="high">
-<link rel="dns-prefetch" href="//fonts.googleapis.com">
-<link rel="dns-prefetch" href="//fonts.gstatic.com">
-<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Delicious+Handrawn&display=swap" rel="stylesheet">
-
-{% if site.show_social_icons or site.show_sharing_icons %}
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-{% endif %}
+<link rel="preload" href="{{ "/fonts/delicious-handrawn-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "/fonts/lato-900-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{% if page.meta_description %}{{ page.meta_description | xml_escape }}{% elsif page.summary %}{{ page.summary | xml_escape }}{% else %}{{ site.description | xml_escape }}{% endif %}">
@@ -36,14 +28,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- Custom CSS -->
 <link rel="stylesheet" href="{{ "/css/pixyll.css" | relative_url }}?{{ site.time | date: "%Y%m%d%H%M" }}" type="text/css">
-
-<!-- Fonts -->
-{% if site.extended_fonts %}
-<link rel="preload" href="//fonts.googleapis.com/css?family=Lato:900,300&amp;subset=latin-ext,latin" as="font" type="font/woff2" crossorigin>
-<noscript><link href="//fonts.googleapis.com/css?family=Lato:900,300&amp;subset=latin-ext,latin" rel="stylesheet" type="text/css"></noscript>
-{% else %}
-<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:900,300&amp;subset=latin-ext,latin">
-{% endif %}
 
 <!-- MathJax -->
 {% if site.enable_mathjax %}
