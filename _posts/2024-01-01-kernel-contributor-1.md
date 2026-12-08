@@ -22,13 +22,21 @@ If you couldn't figure out what subsystem would suit you, there are some tasks y
 * TOC
 {:toc}
 ---
+### 0. The big question: Am I allowed to use AI? If so, should I?
+
+Let's get the most common question out of the way. The truth is that AI is fully integrated into Linux upstream development. And in general, Linux upstream development allows you to use whatever tools you want, including AI, as long as you stand behind the code you send. If your name is on it, it is your code: you must understand what it does, and you must be able to explain it and defend it during the review. "The AI wrote it" is not a valid answer when a reviewer asks you why you did something, or even worse, when a bug is found in the code you sent.
+
+Should you use it? In my opinion, AI is a huge enabler for newcomers who get overwhelmed by the size and complexity of Linux, because it can explain the big picture in simple terms. If you land in a subsystem or a piece of code you have never seen before, your favorite AI can give you a quick overview of how it works and summarize the key points, so you know where to start digging. But blindly trusting its answers and suggestions is a dangerous approach, and probably a shortcut to disaster. It will still get some things wrong, and it will sound very convincing while doing so, so double-check against the code and documentation.
+
+If you use it, take the chance to ease the learning curve, not to skip it. If you let it do everything for you, you will learn nothing and stay where you were before, only with code you can't defend. So what was the point anyway? And before we move on, the biggest no-go when using AI: use your own words when writing commit messages and replying to reviews instead of using the review as a prompt to generate an answer. That will annoy many people, and rightfully so.
+
+On the other hand, if you are a good citizen and don't do nasty stuff, you will probably benefit a lot from getting some agentic support. It's still up to you, and no one will force you to use it, but it's becoming so popular and powerful that refusing to use it will put you at a disadvantage. In these articles, I will discuss some good and bad examples, so you can get an idea of when and how to use it responsibly.
+
 ### 1. Prerequisites: nothing fancy
 
 You don't need much to start contributing: your preferred **text editor**, **git** and an **email account**.
 
 Being fluent in **C** will make things much easier, but even without knowing C you could still contribute (documentation, scripts, tests, etc.). You might have heard that **Rust** is an official language in the kernel. That is true, it is no longer considered experimental, and the number of Rust drivers keeps growing. But C is still by far the main language of the kernel, and you definitely don't need Rust to program new features.
-
-What about AI? You don't need it either, but it can be a good companion while you are learning. If you land in a subsystem or a piece of code you have never seen before, your favorite AI can give you a quick overview of how it works and summarize the key points, so you know where to start digging. Just don't take everything it says for granted: double-check with the code and the documentation, because it will still get some things wrong, and it will sound very convincing while doing it.
 
 There is another obvious requirement: **the Linux sources and a toolchain to build the kernel**. The toolchain is architecture-specific, so search for the one you require (RISC-V, ARM, x86, etc.) and make sure you are able to compile the kernel at least with the default settings (`make defconfig`). You will find dozens of good articles online for every architecture, but if you want me to write about a specific one, just let me know, and I will consider it :grin:
 
