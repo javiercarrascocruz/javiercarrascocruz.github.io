@@ -7,6 +7,7 @@ updated:    2026-12-05 10:00:00
 summary:    Finding something useful for your first contribution
 permalink:  /:title
 image:      /images/posts/2024-01-01-kernel-contributor-1/tux-idea.webp
+og_image:   /images/posts/2024-01-01-kernel-contributor-1/tux-idea-og.jpg
 tags:       contributor foss kernel linux
 ---
 
