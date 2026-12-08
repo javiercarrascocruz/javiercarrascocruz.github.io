@@ -5,16 +5,41 @@ history.scrollRestoration = 'manual';
 
 const header = document.querySelector('.site-header');
 
+// ─── Navbar: fixed, with constant space reserved ─────────────────────────────
+
+// Reserve the height of the full (not shrunk) header, so the content does not
+// move when the header shrinks. Updated when the full header changes size
+// (window resize, fonts loading).
+// Ignored while the header animates (0.6s, see _header.scss).
+const ANIMATION_MS = 700;
+let animating = false;
+let animationTimer;
+
+function reserveHeaderSpace() {
+  if (!animating && !header.classList.contains('shrink')) {
+    document.documentElement.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
+  }
+}
+
+reserveHeaderSpace();
+document.documentElement.classList.add('header-fixed');
+new ResizeObserver(reserveHeaderSpace).observe(header);
+
 // ─── Navbar: shrink on scroll ─────────────────────────────────────────────────
 
-// The header is 211px tall normally and 97px when shrunk: a difference of 114px.
-// When the header changes state, sticky positioning causes the content to shift
-// by that same amount, making scrollY jump 114px up or down.
-// The dead zone (SHRINK_AT - UNSHRINK_AT) must be larger than 114px to prevent
-// that jump from triggering the opposite state and causing a flicker loop.
+// The dead zone between both thresholds avoids toggling back and forth
+// around a single threshold.
 const SHRINK_AT   = 200; // px: threshold to activate shrink (scrolling down)
 const UNSHRINK_AT =  60; // px: threshold to deactivate shrink (scrolling up)
-                         // Dead zone = 140px > 114px jump → no flicker possible
+
+function startAnimation() {
+  animating = true;
+  clearTimeout(animationTimer);
+  animationTimer = setTimeout(() => {
+    animating = false;
+    reserveHeaderSpace();
+  }, ANIMATION_MS);
+}
 
 let isShrunk = false;
 let ticking  = false;
@@ -25,9 +50,11 @@ function updateHeader() {
   if (!isShrunk && scrollY > SHRINK_AT) {
     header.classList.add('shrink');
     isShrunk = true;
+    startAnimation();
   } else if (isShrunk && scrollY < UNSHRINK_AT) {
     header.classList.remove('shrink');
     isShrunk = false;
+    startAnimation();
   }
 
   ticking = false;

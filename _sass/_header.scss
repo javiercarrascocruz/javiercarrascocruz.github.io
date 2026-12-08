@@ -18,6 +18,20 @@ html, body {
   transition: padding 0.6s ease;
 }
 
+// With JS (see js/scrolling.js), the header is taken out of the flow and the
+// space of its full height is reserved instead, so shrinking it does not move
+// the content. Otherwise the content shifts on every frame of the shrink
+// animation, the browser corrects the scroll position and the page shakes.
+.header-fixed .site-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.header-fixed .site-wrap {
+  padding-top: var(--header-height);
+}
+
 .site-header a {
   color: $darker-green;
   font-size: 0.9rem;
